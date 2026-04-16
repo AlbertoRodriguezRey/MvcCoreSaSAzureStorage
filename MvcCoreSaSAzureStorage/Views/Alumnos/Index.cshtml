@@ -1,0 +1,72 @@
+﻿@model List<Alumno>
+
+@{
+    ViewData["Title"] = "Index";
+    var alumnos = Model ?? new List<Alumno>();
+}
+
+<h1>Index</h1>
+<form method="post">
+    <label>Introduzca curso</label>
+    <input type="text" name="curso" class="form-control"/>
+    <button class="btn btn-warning">
+        Buscar Alumnos
+    </button>
+</form>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+
+@if (Model != null)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    IdAlumno
+                </th>
+                <th>
+                    Curso
+                </th>
+                <th>
+                    Nombre
+                </th>
+                <th>
+                    Apellidos
+                </th>
+                <th>
+                    Nota
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in alumnos)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdAlumno)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Curso)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Apellidos)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nota)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                        @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                        @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
